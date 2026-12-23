@@ -1,4 +1,5 @@
-#app/core/config.py
+
+# app/core/config.py
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -28,6 +29,16 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
+    # MQTT Broker
+    MQTT_BROKER_HOST: str = "localhost"
+    MQTT_BROKER_PORT: int = 1883
+    MQTT_USERNAME: str = ""
+    MQTT_PASSWORD: str = ""
+    MQTT_CLIENT_ID: str = "tower_farming_backend"
+    MQTT_KEEPALIVE: int = 60
+    MQTT_QOS: int = 1
+    MQTT_ENABLED: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

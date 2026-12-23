@@ -1,7 +1,18 @@
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import auth, organizations, farms, towers, tower_groups
+from app.api.v1.endpoints import (
+    auth,
+    organizations,
+    farms,
+    towers,
+    tower_groups,
+    devices,
+    sensors,
+    telemetry,
+    device_commands,
+    actuators,
+)
 
 
 api_router = APIRouter()
@@ -46,6 +57,7 @@ api_router.include_router(
     prefix="/towers",
 )
 
+
 # --------------------------------------------------
 # TOWER GROUP ROUTES
 # --------------------------------------------------
@@ -53,4 +65,54 @@ api_router.include_router(
 api_router.include_router(
     tower_groups.router,
     prefix="/tower-groups",
+)
+
+
+# --------------------------------------------------
+# DEVICE ROUTES
+# --------------------------------------------------
+
+api_router.include_router(
+    devices.router,
+    prefix="/devices",
+)
+
+
+# --------------------------------------------------
+# SENSOR ROUTES
+# --------------------------------------------------
+
+api_router.include_router(
+    sensors.router,
+    prefix="/sensors",
+)
+
+
+# --------------------------------------------------
+# TELEMETRY ROUTES
+# --------------------------------------------------
+
+api_router.include_router(
+    telemetry.router,
+    prefix="/telemetry",
+)
+
+
+# --------------------------------------------------
+# DEVICE COMMAND ROUTES
+# --------------------------------------------------
+
+api_router.include_router(
+    device_commands.router,
+    prefix="/device-commands",
+)
+
+
+# --------------------------------------------------
+# ACTUATOR ROUTES
+# --------------------------------------------------
+
+api_router.include_router(
+    actuators.router,
+    prefix="/actuators",
 )
